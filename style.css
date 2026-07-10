@@ -1,0 +1,99 @@
+/* إعدادات الخلفية والصفحة */
+body {
+    background-color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* 1. تأثير النص اللي بيتكتب ويتمسح بشكل مستمر */
+.text {
+    color: white;
+    font-family: monospace;
+    font-size: 28px;
+    overflow: hidden;
+    border-right: .15em solid white;
+    /* خط المؤشر اللي بيطفئ وينور */
+    white-space: nowrap;
+    width: 0;
+    /* غيّرنا هنا وخلينا الأنيميشن infinite (مستمر) و alternate عشان يرجع يمسح نفسه */
+    animation: typing 4s steps(30, end) infinite alternate, blink 0.75s infinite;
+    margin-bottom: 30px;
+}
+
+/* حركة ظهور الحروف ثم اختفائها (مسحها) */
+@keyframes typing {
+
+    0%,
+    10% {
+        width: 0;
+    }
+
+    /* يفضل واقف في البداية ثانية */
+    90%,
+    100% {
+        width: 25ch;
+    }
+
+    /* يكتب الجملة كاملة ويثبت شوية قبل ما يرجع يمسح */
+}
+
+/* حركة وميض المؤشر */
+@keyframes blink {
+
+    from,
+    to {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: white;
+    }
+}
+
+/* 2. تصميم حاوية العينين */
+.eyes-container {
+    display: flex;
+    gap: 40px;
+}
+
+/* تصميم شكل العين البيضاء */
+.eye {
+    width: 250px;
+    height: 380px;
+    background-color: white;
+    border-radius: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* تصميم النقطة السوداء (البؤبؤ) والحركة التلقائية */
+.pupil {
+    width: 70px;
+    height: 110px;
+    background-color: #1a1a1a;
+    border-radius: 50%;
+    /* استدعاء حركة العين: تروح وتيجي بشكل مستمر وسلس تلقائياً */
+    animation: movePupil 3s infinite alternate ease-in-out;
+}
+
+/* حركة النقطة يميناً ويساراً تلقائياً */
+@keyframes movePupil {
+    0% {
+        transform: translateX(-55px);
+        /* أقصى اليسار */
+    }
+
+    100% {
+        transform: translateX(55px);
+        /* أقصى اليمين */
+    }
+}
